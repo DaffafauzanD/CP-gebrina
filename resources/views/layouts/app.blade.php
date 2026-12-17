@@ -8,7 +8,10 @@
     @include('components.seo')
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="{{ \App\Support\VersionedAsset::url('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ \App\Support\VersionedAsset::url('favicon-96x96.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ \App\Support\VersionedAsset::url('favicon-192x192.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ \App\Support\VersionedAsset::url('apple-touch-icon.png') }}">
 
     {{-- Google Fonts dimuat tanpa memblokir render: halaman langsung tampil dengan
          font sistem, lalu berganti ke Plus Jakarta Sans begitu CSS-nya tiba. --}}

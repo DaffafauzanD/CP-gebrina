@@ -13,6 +13,7 @@
         'name' => config('company.name'),
         'description' => config('company.description'),
         'url' => url('/'),
+        'logo' => \App\Support\VersionedAsset::url('images/logo.png'),
         'image' => \App\Support\VersionedAsset::url('images/hero-truck.jpg'),
         'telephone' => config('company.contact.phone_raw'),
         'email' => config('company.contact.email'),

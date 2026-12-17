@@ -160,6 +160,22 @@ class SeoTest extends TestCase
             ->assertSee('"name":"CV Gebrina Jaya"', false);
     }
 
+    public function test_pages_declare_a_non_empty_logo_for_search_results(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        foreach (['favicon.ico', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png'] as $icon) {
+            $size = getimagesize(public_path($icon));
+
+            $this->assertNotFalse($size, "Ikon kosong atau rusak: {$icon}");
+            $this->assertSame($size[0], $size[1], "Google mewajibkan favicon persegi: {$icon}");
+            $response->assertSee('href="'.VersionedAsset::url($icon).'"', false);
+        }
+
+        $this->assertNotFalse(getimagesize(public_path('images/logo.png')));
+        $response->assertSee('"logo":"'.VersionedAsset::url('images/logo.png').'"', false);
+    }
+
     public function test_every_referenced_image_exists_with_a_webp_pair(): void
     {
         $paths = collect(config('content.services'))
